@@ -13,7 +13,9 @@ const proposalCreatedEventSchema = new mongoose.Schema({
   blockNumber: { type: String, required: true },
   transactionHash: { type: String, required: true, match: /^0x[a-fA-F0-9]{64}$/ },
   logIndex: { type: Number, required: true },
-  timestamp: { type: Date, default: Date.now }
+  timestamp: { type: Date, default: Date.now },
+  owner: { type: String, required: true, match: /^0x[a-fA-F0-9]{40}$/ },
+  deadline: { type: String, required: true }
 }, { _id: false });
 
 const votedEventSchema = new mongoose.Schema({
@@ -58,7 +60,8 @@ const proposalSchema = new mongoose.Schema({
   target: String,
   callData: String,
   maxBlockNumber: String,
-
+  owner: String,
+  deadline: String,
   version: { type: Number, default: 0 }
 });
 
@@ -95,6 +98,8 @@ proposalSchema.methods.applyEvents = function() {
         this.startBlock = event.blockNumber;
         this.target = event.target;
         this.callData = event.callData;
+        this.owner = event.owner;
+        this.deadline = event.deadline;
         break;
 
       case 'Voted':

@@ -26,7 +26,7 @@ class ProposalService {
 
     // Read proposal data from contract to get target, callData, startBlock, endBlock
     const proposalData = await contract.getProposal(proposalId);
-
+    console.log(proposalData);
     const eventData = {
       type: 'ProposalCreated',
       proposalId: parseInt(proposalId),
@@ -37,7 +37,9 @@ class ProposalService {
       blockNumber: event.blockNumber.toString(),
       transactionHash: event.transactionHash,
       logIndex: event.index,
-      timestamp: new Date()
+      timestamp: new Date(),
+      owner: proposalData.owner,
+      deadline: proposalData.deadline.toString()
     };
     console.log('Proposal created', eventData);
     const added = proposal.addEvent(eventData);
